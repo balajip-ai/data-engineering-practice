@@ -1,3 +1,7 @@
-print("Healthcare Claims Pipeline Started")
-print("Data Validation Completed")
-print("Pipeline Execution Successful")
+import csv
+
+with open("data/claims.csv", "r") as file:
+    reader = csv.DictReader(file)
+    records = list(reader)
+
+print("Total Records:", len(records))
