@@ -1,0 +1,14 @@
+name: Healthcare Claims Pipeline
+
+on: push
+
+jobs:
+  claims-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Python Script
+        run: python3 main.py
