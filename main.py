@@ -29,3 +29,20 @@ if duplicate_count == 0:
 else:
     print("Duplicate Validation: FAIL")
     raise SystemExit(1)
+
+# Missing Value Validation
+
+missing_records = [
+    row for row in records
+    if not row["CLAIM_ID"].strip()
+    or not row["MEMBER_ID"].strip()
+    or not row["PAYER_NAME"].strip()
+]
+
+print("Missing Value Records:", len(missing_records))
+
+if len(missing_records) == 0:
+    print("Missing Value Validation: PASS")
+else:
+    print("Missing Value Validation: FAIL")
+    raise SystemExit(1)
