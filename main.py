@@ -4,7 +4,7 @@ with open("data/claims.csv", "r") as file:
     reader = csv.DictReader(file)
     records = list(reader)
 
-expected_count = 5
+expected_count = 6
 actual_count = len(records)
 
 print("Expected Records:", expected_count)
