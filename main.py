@@ -15,3 +15,17 @@ if actual_count == expected_count:
 else:
     print("Record Count Validation: FAIL")
     raise SystemExit(1)
+
+# Duplicate Validation
+
+claim_ids = [row["CLAIM_ID"] for row in records]
+
+duplicate_count = len(claim_ids) - len(set(claim_ids))
+
+print("Duplicate Records:", duplicate_count)
+
+if duplicate_count == 0:
+    print("Duplicate Validation: PASS")
+else:
+    print("Duplicate Validation: FAIL")
+    raise SystemExit(1)
