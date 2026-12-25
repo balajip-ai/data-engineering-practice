@@ -46,3 +46,18 @@ if len(missing_records) == 0:
 else:
     print("Missing Value Validation: FAIL")
     raise SystemExit(1)
+
+# Claim Amount Validation
+
+invalid_amounts = [
+    row for row in records
+    if float(row["CLAIM_AMOUNT"]) <= 0
+]
+
+print("Invalid Amount Records:", len(invalid_amounts))
+
+if len(invalid_amounts) == 0:
+    print("Claim Amount Validation: PASS")
+else:
+    print("Claim Amount Validation: FAIL")
+    raise SystemExit(1)
