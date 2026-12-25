@@ -1,10 +1,14 @@
+import base64
 import os
 import snowflake.connector
 from cryptography.hazmat.primitives import serialization
 
 # Read and decrypt private key
 private_key = serialization.load_pem_private_key(
-    os.environ["SNOWFLAKE_PRIVATE_KEY"].encode(),
+    base64.b64decode(
+        os.environ["SNOWFLAKE_PRIVATE_KEY"].strip(),
+        validate=True
+    ),
     password=os.environ["SNOWFLAKE_PRIVATE_KEY_PASSPHRASE"].encode()
 )
 
