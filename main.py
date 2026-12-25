@@ -61,3 +61,20 @@ if len(invalid_amounts) == 0:
 else:
     print("Claim Amount Validation: FAIL")
     raise SystemExit(1)
+
+# Claim Status Validation
+
+valid_statuses = ["PAID", "DENIED", "PENDING"]
+
+invalid_statuses = [
+    row for row in records
+    if row["CLAIM_STATUS"] not in valid_statuses
+]
+
+print("Invalid Status Records:", len(invalid_statuses))
+
+if len(invalid_statuses) == 0:
+    print("Claim Status Validation: PASS")
+else:
+    print("Claim Status Validation: FAIL")
+    raise SystemExit(1)
